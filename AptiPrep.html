@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AptiPrep</title>
+<meta name="claude:search" content="AptiPrep is an aptitude practice site with login. Learn formulas, practise endless random questions and take timed tests on 14 levels (1A to 1N): ratio, percentage, profit and loss, time and work, interest, speed, probability, clocks, HCF, logarithms, area. Tracks your best scores. Looks like a purple learning portal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--tx:#1f2140;--mu:#6b6f8f;--pr:#6d4aff;--pl:#ecebff;--ok:#16a34a;--bad:#dc2626;--bd:#e3e4f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13142a;--card:#1d1f3b;--tx:#ececff;--mu:#9a9dc4;--pl:#2b2d57;--bd:#2f3160;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#13142a;--card:#1d1f3b;--tx:#ececff;--mu:#9a9dc4;--pl:#2b2d57;--bd:#2f3160;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--pr);background:var(--card);color:var(--pr);border-radius:9px;padding:7px 13px}
+button.p{background:var(--pr);color:#fff}button.g{border-color:var(--bd);color:var(--mu)}
+input{font:inherit;width:100%;padding:10px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:5px 0 10px}
+.badge{display:inline-block;background:var(--pl);color:var(--pr);border-radius:20px;padding:2px 10px;font-size:12px}
+.bar{height:7px;background:var(--pl);border-radius:5px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--pr)}
+.mu{color:var(--mu);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;border-color:var(--bd);color:var(--tx);padding:11px}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.q{font-size:17px;margin:8px 0 10px}.sol{background:var(--pl);border-radius:10px;padding:10px;margin-top:10px}
+.note{white-space:pre-line}.err{color:var(--bad);font-size:13px;min-height:18px}
+.sc{font-size:42px;font-weight:700;color:var(--pr)}
+</style></head><body><div class="w" id="app"></div>
+<script>
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],f=x=>+(+x).toFixed(2);
+const gcd=(a,b)=>b?gcd(b,a%b):a,fact=n=>n<2?1:n*fact(n-1),nPr=(n,r)=>fact(n)/fact(n-r),nCr=(n,r)=>nPr(n,r)/fact(r);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const T=(n,note,gens)=>({n,note,gens});
+const L=[
+{id:'1A',t:[T('Number System, Ratio Proportion','Ratio a:b gives shares a/(a+b) and b/(a+b).\nSum of first n natural numbers = n(n+1)/2.\nLargest number below N divisible by d = d × floor(N/d).\nDivisible by 3 or 9: digit sum. By 11: alternating digit sum.',[
+()=>{let a=R(2,6),b=a+R(1,4),k=R(3,30),t=k*(a+b);return['Divide ₹'+t+' in the ratio '+a+':'+b+'. What is the larger share (₹)?',k*b,`Larger share = ${b}/${a+b} × ${t} = ${k*b}`]},
+()=>{let n=R(10,60);return['What is the sum of the first '+n+' natural numbers?',n*(n+1)/2,`n(n+1)/2 = ${n}×${n+1}/2 = ${n*(n+1)/2}`]},
+()=>{let d=R(7,19);return['What is the largest 2-digit number divisible by '+d+'?',d*Math.floor(99/d),`99 ÷ ${d} → quotient ${Math.floor(99/d)}, so ${d}×${Math.floor(99/d)}`]}])]},
+{id:'1B',t:[T('Alligation & Mixtures','Mean price = (p·m + q·n)/(m+n) when mixed in ratio m:n.\nCheaper : Dearer = (Dearer − Mean) : (Mean − Cheaper).\nFor a mixture a:b of total k(a+b), each part is k·a and k·b.',[
+()=>{let p=R(2,6)*10,q=p+R(2,6)*10,m=R(1,4),n=R(1,4);return['Two varieties of rice cost ₹'+p+'/kg and ₹'+q+'/kg and are mixed in the ratio '+m+':'+n+'. What is the mean price per kg (₹)?',f((p*m+q*n)/(m+n)),`(${p}×${m}+${q}×${n})/${m+n}`]},
+()=>{let a=R(2,5)+1,b=R(1,a-1),k=R(2,10);return['A '+k*(a+b)+' L mixture has milk:water = '+a+':'+b+'. How many litres of water must be added to make the ratio 1:1?',k*(a-b),`Milk = ${k*a} L, water = ${k*b} L. Add ${k*a}−${k*b} = ${k*(a-b)} L`]}]),
+T('Partnership','Profit is shared in the ratio of (investment × time).\nIf B joins after m months, his time is (12 − m) months.',[
+()=>{let x=R(2,9)*1000,y=R(2,9)*1000,p=(x+y)/1000*R(1,6)*500;return['A invests ₹'+x+' and B invests ₹'+y+' for a year. Profit is ₹'+p+'. What is A\'s share (₹)?',f(p*x/(x+y)),`${x}/${x+y} × ${p}`]},
+()=>{let x=R(2,6)*1000,y=R(2,6)*1000,m=R(2,8),p=R(10,60)*100;return['A invests ₹'+x+' for 12 months. B invests ₹'+y+' and joins after '+m+' months. Total profit ₹'+p+'. What is A\'s share (₹)?',f(p*12*x/(12*x+y*(12-m))),`Ratio = ${12*x} : ${y*(12-m)}`]}])]},
+{id:'1C',t:[T('Percentage','x% of N = N·x/100.\nSuccessive changes a% and b% → a + b + ab/100 %.\nAfter +p% then −p%, net change = −p²/100 %.\nOriginal = New × 100/(100 ± p).',[
+()=>{let n=R(2,40)*40,p=P([10,15,20,25,30,40,45]);return['What is '+p+'% of '+n+'?',f(n*p/100),`${n}×${p}/100`]},
+()=>{let p=R(2,9)*5;return['A number is increased by '+p+'% and then decreased by '+p+'%. What is the net percentage change? (negative = decrease)',f(-p*p/100),`−${p}²/100`]},
+()=>{let p=P([10,20,25,50]),o=R(2,30)*20;return['After a '+p+'% increase, a number becomes '+o*(100+p)/100+'. What was the original number?',o,`${o*(100+p)/100}×100/${100+p}`]}]),
+T('Profit Loss','Profit% = (SP−CP)/CP × 100. SP = CP × (100 + P%)/100.\nLoss: SP = CP × (100 − L%)/100.\nDiscount is always on Marked Price: SP = MP × (100 − D%)/100.',[
+()=>{let c=R(10,80)*50,p=P([10,15,20,25]);return['An article costing ₹'+c+' is sold at '+p+'% profit. What is the selling price (₹)?',f(c*(100+p)/100),`${c}×${100+p}/100`]},
+()=>{let c=R(10,60)*50,l=P([10,20,25]),s=c*(100-l)/100;return['An item sold for ₹'+s+' at a loss of '+l+'%. What was the cost price (₹)?',c,`CP = ${s}×100/${100-l}`]},
+()=>{let m=R(10,50)*100,d=P([10,20,25,30]);return['Marked price is ₹'+m+' with a discount of '+d+'%. What is the selling price (₹)?',f(m*(100-d)/100),`${m}×${100-d}/100`]}])]},
+{id:'1D',t:[T('Time & Work','If A takes a days, his one-day work = 1/a.\nTogether: ab/(a+b) days.\nIf B is twice as efficient as A, B takes half the time.',[
+()=>{let a=P([10,12,15,20,24,30]),b=P([6,8,12,16,18,40]);return['A can do a job in '+a+' days and B in '+b+' days. Working together, in how many days will they finish?',f(a*b/(a+b)),`${a}×${b}/${a+b}`]},
+()=>{let a=R(2,10)*3;return['A can do a work in '+a+' days. B is twice as efficient as A. Together, how many days to finish?',f(a/3),`B takes ${a/2} days. Together = ${a}×${a/2}/${a+a/2}`]}]),
+T('Pipes & Cisterns','Inlet pipe = + 1/a per hour, outlet = − 1/b.\nFilling with both open: ab/(b−a) hours (b > a).\nTwo inlets: ab/(a+b).',[
+()=>{let a=R(2,8)*2,b=a+R(2,6)*2;return['A pipe fills a tank in '+a+' h and a leak empties it in '+b+' h. With both open, how many hours to fill the tank?',f(a*b/(b-a)),`${a}×${b}/(${b}−${a})`]},
+()=>{let a=P([6,10,12,15,20]),b=P([4,5,8,30]);return['Two pipes fill a tank in '+a+' h and '+b+' h. Together, how many hours?',f(a*b/(a+b)),`${a}×${b}/${a+b}`]}])]},
+{id:'1E',t:[T('Averages','Average = Sum/n. Average of first n naturals = (n+1)/2; first n evens = n+1; first n odds = n.\nWeighted average = Σ(n·m)/Σn.',[
+()=>{let n=R(4,9),a=R(20,60),d=R(1,5),x=a+d*(n-1);return['The average of '+n+' numbers is '+a+'. If one number equal to '+x+' is removed, what is the new average of the rest?',a-d,`Sum = ${n*a}. (${n*a}−${x})/${n-1}`]},
+()=>{let n=R(10,10)*R(2,4),m=R(10,60),n2=R(10,40),m2=R(40,90);return['Class A has '+n+' students averaging '+m+'. Class B has '+n2+' students averaging '+m2+'. What is the overall average?',f((n*m+n2*m2)/(n+n2)),`(${n*m}+${n2*m2})/${n+n2}`]}]),
+T('SI and CI','SI = P·R·T/100. Amount = P + SI.\nCI = P[(1 + R/100)^n − 1].\nA sum doubles in T years at SI → R = 100/T.',[
+()=>{let p=R(1,20)*1000,r=R(5,12),t=R(2,6);return['Find the simple interest (₹) on ₹'+p+' at '+r+'% per annum for '+t+' years.',p*r*t/100,`${p}×${r}×${t}/100`]},
+()=>{let p=R(1,10)*1000,r=P([5,10,20]);return['Find the compound interest (₹) on ₹'+p+' at '+r+'% per annum for 2 years.',f(p*(Math.pow(1+r/100,2)-1)),`${p}×((1+${r}/100)²−1)`]},
+()=>{let t=P([4,5,8,10,20]);return['At simple interest a sum doubles in '+t+' years. What is the rate % per annum?',f(100/t),`SI = P, so R = 100/${t}`]}])]},
+{id:'1F',t:[T('Time Speed and Distance','Speed = Distance/Time. km/h → m/s: × 5/18.\nAverage speed for equal distances at a and b: 2ab/(a+b).',[
+()=>{let r=R(2,12);return['Convert '+r*18+' km/h to m/s.',r*5,`× 5/18`]},
+()=>{let a=R(2,9)*10,b=R(2,9)*10;return['A man goes to a place at '+a+' km/h and returns at '+b+' km/h. What is the average speed (km/h)?',f(2*a*b/(a+b)),`2×${a}×${b}/${a+b}`]},
+()=>{let s=R(3,9)*10,t=R(2,6);return['A car at '+s+' km/h covers '+s*t+' km. How many hours does it take?',t,`${s*t}/${s}`]}]),
+T('Problems on Trains','Crossing a pole: length = speed × time.\nCrossing a platform: (L + platform)/speed.\nOpposite directions: relative speed = v1 + v2, same direction: v1 − v2.',[
+()=>{let v=P([36,54,72,90,108]),t=R(5,20);return['A train running at '+v+' km/h crosses a pole in '+t+' s. What is its length (m)?',v*5/18*t,`${v}×5/18×${t}`]},
+()=>{let l1=P([100,150,200]),l2=P([120,180,250]),v1=P([36,54,72]),v2=P([36,54,90]);return['Trains of length '+l1+' m and '+l2+' m run in opposite directions at '+v1+' and '+v2+' km/h. In how many seconds do they cross each other?',f((l1+l2)/((v1+v2)*5/18)),`(${l1}+${l2}) / ((${v1}+${v2})×5/18)`]}]),
+T('Boats and Streams','Downstream = u + v. Upstream = u − v.\nStill water speed = (D + U)/2. Stream speed = (D − U)/2.',[
+()=>{let u=R(6,15),v=R(1,5),k=R(2,6);return['A boat\'s speed in still water is '+u+' km/h and the stream is '+v+' km/h. How many hours to go '+(u+v)*k+' km downstream?',k,`Speed = ${u+v}`]},
+()=>{let U=R(4,10),D=U+R(1,4)*2;return['A boat goes downstream at '+D+' km/h and upstream at '+U+' km/h. What is its speed in still water (km/h)?',(D+U)/2,`(${D}+${U})/2`]}])]},
+{id:'1G',t:[T('Permutation, Combination & Probability','nPr = n!/(n−r)!, nCr = n!/(r!(n−r)!).\nn distinct letters can be arranged in n! ways.\nProbability = favourable/total.\nExactly k heads in n tosses = nCk/2ⁿ.',[
+()=>{let n=R(5,9),r=R(2,4);return['Find '+n+'P'+r+'.',nPr(n,r),`${n}!/${n-r}!`]},
+()=>{let n=R(5,10),r=R(2,4);return['Find '+n+'C'+r+'.',nCr(n,r),`${n}!/(${r}!×${n-r}!)`]},
+()=>{let w=P(['PLANET','FLOWER','BRIGHT','JUMPING','ORANGE']);return['In how many ways can the letters of the word '+w+' be arranged? (all letters are different)',fact(w.length),`${w.length}!`]},
+()=>{let r=R(2,9),b=R(2,9);return['A bag has '+r+' red and '+b+' blue balls. One ball is drawn at random. Probability of red, in %?',f(r/(r+b)*100),`${r}/${r+b}×100`]},
+()=>{let n=R(3,6),k=R(1,n-1);return['A fair coin is tossed '+n+' times. Probability (in %) of exactly '+k+' heads?',f(nCr(n,k)/Math.pow(2,n)*100),`${n}C${k}/2^${n}`]}])]},
+{id:'1H',t:[T('Ages & Calendar','Form equations from the statements (sum, difference, ratio).\nOdd days: day after N days = (N mod 7) days ahead.\nLeap year: divisible by 4 (century years by 400).',[
+()=>{let s=R(5,15),k=R(2,4);return['A father is '+k+' times as old as his son. The sum of their ages is '+s*(k+1)+'. What is the father\'s age?',s*k,`Son = ${s*(k+1)}/${k+1} = ${s}`]},
+()=>{let m=R(10,30),d=R(1,5)*2;return['The sum of ages of A and B is '+2*m+' and A is '+d+' years older than B. What is A\'s age?',m+d/2,`(${2*m}+${d})/2`]},
+()=>{let i=R(0,6),n=R(10,200),a=DAYS[(i+n)%7];return['Today is '+DAYS[i]+'. What day will it be after '+n+' days?',a,`${n} mod 7 = ${n%7}`,DAYS]}])]},
+{id:'1I',t:[T('Clocks & Directions','Minute hand: 6° per minute. Hour hand: 0.5° per minute.\nAngle = |30h − 5.5m|; take the smaller of θ and 360−θ.\nDirections: use Pythagoras (3-4-5, 5-12-13, 8-15-17) for distance from start.',[
+()=>{let h=R(1,11),m=P([0,10,20,30,40,50]),a=Math.abs(30*h-5.5*m);return['What is the angle between the hands of a clock at '+h+':'+(m<10?'0'+m:m)+'?',f(Math.min(a,360-a)),`|30×${h} − 5.5×${m}| = ${f(a)}`]},
+()=>{let m=R(2,11)*5;return['By how many degrees does the minute hand move in '+m+' minutes?',6*m,`6° × ${m}`]},
+()=>{let t=P([[3,4,5],[5,12,13],[8,15,17],[6,8,10]]),k=R(1,5);return['A man walks '+t[0]*k+' km north, then '+t[1]*k+' km east. How far is he from the start (km)?',t[2]*k,`√(${t[0]*k}²+${t[1]*k}²)`]},
+()=>{let a=R(2,9),b=R(2,9);return['A man walks '+a+' km north, turns left and walks '+b+' km, turns left again and walks '+a+' km. How far is he from the start (km)?',b,'He ends directly west of the start, '+b+' km away.']}])]},
+{id:'1J',t:[T('HCF and LCM','HCF × LCM = product of the two numbers.\nHCF uses common primes with lowest powers; LCM uses highest powers.',[
+()=>{let g=R(2,12),a=R(2,9),b=R(2,9),x=g*a,y=g*b;return['Find the HCF of '+x+' and '+y+'.',gcd(x,y),'Common factor with the greatest value']},
+()=>{let g=R(2,9),a=R(2,7),b=R(2,7),x=g*a,y=g*b;return['Find the LCM of '+x+' and '+y+'.',x*y/gcd(x,y),`${x}×${y}/HCF(${gcd(x,y)})`]},
+()=>{let h=R(2,9),l=h*R(3,12);return['The product of two numbers is '+h*l*h+' and their HCF is '+h+'. What is their LCM?',h*l,`${h*l*h}/${h}`]}]),
+T('Problems on Numbers','Let the number be x and translate the words into an equation.\nIf sum S and difference D: larger = (S+D)/2, smaller = (S−D)/2.',[
+()=>{let a=R(20,60),b=R(2,15);return['The sum of two numbers is '+(2*a)+' and their difference is '+2*b+'. What is the larger number?',a+b,`(${2*a}+${2*b})/2`]},
+()=>{let x=R(2,30),m=R(2,9),n=R(1,20);return['A number is multiplied by '+m+' and then '+n+' is added, giving '+(x*m+n)+'. Find the number.',x,`(${x*m+n}−${n})/${m}`]},
+()=>{let n=R(10,50);return['The sum of two consecutive numbers is '+(2*n+1)+'. What is the larger number?',n+1,`${n} and ${n+1}`]}])]},
+{id:'1K',t:[T('Decimals and fractions','Convert fractions to decimals (1/2 = 0.5, 1/4 = 0.25, 1/5 = 0.2, 1/8 = 0.125).\nWhen multiplying decimals, count total decimal places.',[
+()=>{let a=R(1,3),b=P([2,4,5,10]),c=R(1,3),d=P([2,4,5,10]);return['Evaluate '+a+'/'+b+' + '+c+'/'+d+' as a decimal.',f(a/b+c/d),`${f(a/b)} + ${f(c/d)}`]},
+()=>{let a=R(12,99)/10,b=R(2,9)/10;return['Evaluate '+a+' × '+b+'.',f(a*b),'Multiply ignoring decimals, then place 2 decimals']}]),
+T('Simplification','BODMAS: Brackets, Orders, Division, Multiplication, Addition, Subtraction.\n(a² − b²) = (a − b)(a + b).',[
+()=>{let a=R(2,20),b=R(2,9),c=R(2,9),d=R(1,20);return['Evaluate '+a+' + '+b+' × '+c+' − '+d+'.',a+b*c-d,`Multiply first: ${b*c}`]},
+()=>{let a=R(11,40),b=R(2,9);return['Evaluate ('+a+'² − '+b+'²)/('+a+' − '+b+').',a+b,`= a + b`]},
+()=>{let n=R(2,10)*40,p=P([10,20,25]),m=R(2,10)*20,q=P([5,10,50]);return['Evaluate '+p+'% of '+n+' + '+q+'% of '+m+'.',f(n*p/100+m*q/100),`${n*p/100} + ${m*q/100}`]}])]},
+{id:'1L',t:[T('Square and cubic roots','√(n²) = n, ∛(n³) = n.\nMemorise squares to 30 and cubes to 15.\n√(a×b) = √a × √b.',[
+()=>{let n=R(12,60);return['Find √'+n*n+'.',n,`${n}² = ${n*n}`]},
+()=>{let n=R(3,15);return['Find the cube root of '+n*n*n+'.',n,`${n}³ = ${n*n*n}`]},
+()=>{let a=R(5,25),b=R(2,8);return['Evaluate √'+a*a+' + ∛'+b*b*b+'.',a+b,`${a} + ${b}`]}]),
+T('Logarithm','log_b(N) = k ⇔ b^k = N.\nlog(ab) = log a + log b; log(a/b) = log a − log b; log aⁿ = n·log a.\nlog₁₀ 10 = 1.',[
+()=>{let b=P([2,3,5]),k=R(2,5);return['Find log base '+b+' of '+Math.pow(b,k)+'.',k,`${b}^${k} = ${Math.pow(b,k)}`]},
+()=>{let a=P([2,3,5]),k=R(2,4);return['If log base '+a+' of x = '+k+', find x.',Math.pow(a,k),`x = ${a}^${k}`]},
+()=>{let k=R(2,3),a=P([2,4,5,25]),b=Math.pow(10,k)/a;return['Evaluate log₁₀('+a+') + log₁₀('+b+').',k,`log(${a}×${b}) = log ${Math.pow(10,k)}`]}])]},
+{id:'1M',t:[T('Stocks and share','For a stock of face value ₹100: Income = Investment × Rate / Market price.\nYield % = Rate / Market price × 100.',[
+()=>{let m=R(10,18)*10,k=R(10,40),r=P([5,6,8,10,12]);return['A man invests ₹'+m*k+' in a '+r+'% stock at ₹'+m+'. What is his annual income (₹)?',r*k,`${m*k}×${r}/${m}`]},
+()=>{let m=R(8,20)*10,r=P([5,6,8,10,12]);return['What is the % yield of a '+r+'% stock (face value ₹100) quoted at ₹'+m+'?',f(r/m*100),`${r}/${m}×100`]}]),
+T('bankers discount','Banker\'s Discount (BD) = simple interest on the face value = F·R·T/100.\nTrue Discount (TD) = F·R·T/(100 + R·T).\nBD − TD = interest on TD.',[
+()=>{let F=R(5,30)*1000,r=R(5,12),t=P([3,6,9]);return['Find the banker\'s discount (₹) on a bill of face value ₹'+F+' due in '+t+' months at '+r+'% per annum.',f(F*r*t/1200),`${F}×${r}×${t}/1200`]},
+()=>{let F=R(5,30)*1000,r=R(5,12),t=R(1,3);return['Find the true discount (₹) on a bill of ₹'+F+' due in '+t+' years at '+r+'% per annum.',f(F*r*t/(100+r*t)),`${F}×${r*t}/${100+r*t}`]}])]},
+{id:'1N',t:[T('Area, Volume, surface','Rectangle: area lb, perimeter 2(l+b). Circle: πr² (π = 22/7). Cuboid: lbh. Cylinder: πr²h.\nCube: surface 6a², volume a³. Sphere: surface 4πr², volume 4/3 πr³.',[
+()=>{let l=R(5,30),b=R(3,20);return['A rectangle has length '+l+' m and breadth '+b+' m. What is its perimeter (m)?',2*(l+b),`2(${l}+${b})`]},
+()=>{let k=R(1,3);return['Find the area of a circle of radius '+7*k+' cm (π = 22/7).',22*7*k*k,`22/7 × ${7*k}²`]},
+()=>{let l=R(3,12),b=R(3,10),h=R(2,9);return['Find the volume of a cuboid '+l+' × '+b+' × '+h+' cm.',l*b*h,'l × b × h']},
+()=>{let r=7*R(1,2),h=R(2,10);return['Find the volume of a cylinder with radius '+r+' cm and height '+h+' cm (π = 22/7).',22/7*r*r*h,`22/7 × ${r}² × ${h}`]},
+()=>{let a=R(2,15);return['Find the total surface area of a cube of side '+a+' cm.',6*a*a,`6×${a}²`]},
+()=>{let r=7*R(1,3);return['Find the surface area of a sphere of radius '+r+' cm (π = 22/7).',4*22/7*r*r,`4 × 22/7 × ${r}²`]}])]}
+];
+const mk=g=>{let[q,a,s,o]=g();if(!o){let I=Number.isInteger(a),d=I?(Math.abs(a)>=20?Math.max(1,Math.round(Math.abs(a)*.1)):R(1,3)):Math.max(.5,f(Math.abs(a)*.1)),set=[a];sh([1,-1,2,-2,3,-3]).forEach(k=>{let v=f(a+k*d);if(set.length<4&&!set.includes(v)&&(a<0||v>=0))set.push(v)});o=sh(set)}return{q,a,s,o}};
+const mem={},LS={get(k){try{let v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return mem[k]??null},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const hs=s=>{let h=5381;for(let c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return h+''};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={v:'auth',user:LS.get('apt_sess'),reg:false,tm:null},D={};
+const ld=()=>{D=LS.get('apt_d_'+S.user)||{}},sv=()=>LS.set('apt_d_'+S.user,D);
+const key=(l,i)=>l+'.'+i,ent=k=>D[k]||{best:0,att:0,sol:0,cor:0};
+const tpct=(l)=>{let n=l.t.length;return Math.round(l.t.reduce((s,_,i)=>s+ent(key(l.id,i)).best,0)/n)};
+const app=document.getElementById('app'),go=(v,x)=>{clearInterval(S.tm);S={...S,v,...x};render();scrollTo(0,0)};
+const hdr=(b)=>`<header><div class="row"><h1>🧠 AptiPrep</h1>${b?'':''}</div><div class="row"><span class="badge">${esc(S.user)}</span><button class="g" onclick="logout()">Log out</button></div></header>`;
+function logout(){LS.set('apt_sess',null);S.user=null;go('auth')}
+function auth(e){e.preventDefault();let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value,us=LS.get('apt_users')||{},er=document.getElementById('er');
+if(u.length<3||p.length<4){er.textContent='Username 3+ chars, password 4+ chars.';return}
+if(S.reg){if(us[u]){er.textContent='That username is taken.';return}us[u]=hs(u+p);LS.set('apt_users',us)}
+else if(us[u]!==hs(u+p)){er.textContent='Wrong username or password.';return}
+LS.set('apt_sess',u);S.user=u;ld();go('home')}
+function render(){
+if(!S.user||S.v==='auth'){S.v='auth';app.innerHTML=`<header><h1>🧠 AptiPrep</h1></header><div class="card" style="max-width:380px;margin:30px auto"><h2>${S.reg?'Create account':'Welcome back'}</h2><p class="mu">Learn, practise and test yourself on Aptitude Levels 1A–1N.</p><form onsubmit="auth(event)"><label class="mu">Username</label><input id="u" autocomplete="username"><label class="mu">Password</label><input id="p" type="password" autocomplete="${S.reg?'new-password':'current-password'}"><div class="err" id="er"></div><button class="p" style="width:100%">${S.reg?'Sign up':'Log in'}</button></form><p class="mu" style="text-align:center"><a href="#" onclick="S.reg=!S.reg;render();return false" style="color:var(--pr)">${S.reg?'Have an account? Log in':'New here? Create an account'}</a></p><p class="mu">Accounts and scores are stored only in this browser.</p></div>`;return}
+if(!Object.keys(D).length&&!LS.get('apt_d_'+S.user))D={};else ld();
+if(S.v==='home')home();else if(S.v==='level')level();else if(S.v==='learn')learn();else if(S.v==='quiz')quiz();else if(S.v==='res')res()}
+function home(){let tests=Object.values(D).reduce((s,e)=>s+e.att,0),sol=Object.values(D).reduce((s,e)=>s+e.sol,0),cor=Object.values(D).reduce((s,e)=>s+e.cor,0);
+app.innerHTML=hdr()+`<div class="card"><h2>Hi ${esc(S.user)} 👋</h2><div class="row mu"><span>Tests taken: <b>${tests}</b></span><span>Practice answered: <b>${sol}</b></span><span>Practice accuracy: <b>${sol?Math.round(cor/sol*100):0}%</b></span></div></div><div class="grid">`+L.map((l,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>Level ${l.id}</h2><span class="badge">${tpct(l)}%</span></div><div class="bar"><i style="width:${tpct(l)}%"></i></div><div class="mu" style="min-height:42px">${l.t.map(t=>esc(t.n)).join(' · ')}</div><button class="p" style="margin-top:10px" onclick="go('level',{li:${i}})">Open</button></div>`).join('')+'</div>'}
+function level(){let l=L[S.li];app.innerHTML=hdr()+`<button class="g" onclick="go('home')">← All levels</button><h1 style="margin:12px 0">Aptitude Level ${l.id}</h1>`+l.t.map((t,i)=>{let e=ent(key(l.id,i));return`<div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(t.n)}</h2><span class="badge">Best ${e.best}% · ${e.att} tests</span></div><div class="row" style="margin-top:8px"><button onclick="go('learn',{ti:${i}})">📖 Learn</button><button onclick="start('practice',${i})">✏️ Practice</button><button class="p" onclick="start('test',${i})">⏱ Test (10 Qs)</button></div></div>`}).join('')+(l.t.length>1?`<div class="card"><h2>Level test</h2><p class="mu">15 mixed questions from all topics in ${l.id}. Best: ${ent(key(l.id,'all')).best}%</p><button class="p" onclick="start('test','all')">⏱ Start level test</button></div>`:'')}
+function learn(){let l=L[S.li],t=l.t[S.ti],ex=mk(P(t.gens));app.innerHTML=hdr()+`<button class="g" onclick="go('level')">← Level ${l.id}</button><div class="card" style="margin-top:12px"><h2>${esc(t.n)}</h2><div class="note">${esc(t.note)}</div></div><div class="card"><h2>Worked example</h2><div class="q">${esc(ex.q)}</div><div class="sol"><b>Answer: ${esc(ex.a)}</b><br>${esc(ex.s)}</div><div class="row" style="margin-top:12px"><button onclick="learn()">Another example</button><button class="p" onclick="start('practice',${S.ti})">Practise this topic</button></div></div>`}
+function start(mode,ti){let l=L[S.li],gens=ti==='all'?l.t.flatMap(t=>t.gens):l.t[ti].gens,n=ti==='all'?15:10;
+S.Q={mode,ti,k:key(l.id,ti),gens,n,qs:[],i:0,sel:[],ok:0,t0:Date.now(),shown:false};
+if(mode==='test')for(let i=0;i<n;i++)S.Q.qs.push(mk(P(gens)));else S.Q.qs.push(mk(P(gens)));go('quiz')}
+function quiz(){let Q=S.Q,q=Q.qs[Q.i],l=L[S.li],nm=Q.ti==='all'?'Level test':l.t[Q.ti].n,t=Q.mode==='test';
+app.innerHTML=hdr()+`<div class="row" style="justify-content:space-between"><button class="g" onclick="${t&&!Q.shown?'if(confirm(\'Quit this test?\'))':''}go('level')">← Quit</button><span class="badge">${esc(nm)}</span>${t?'<span class="badge" id="tm">0:00</span>':`<span class="badge">${Q.ok}/${Q.i+(Q.shown?1:0)} correct</span>`}</div><div class="card" style="margin-top:12px"><div class="mu">${t?'Question '+(Q.i+1)+' of '+Q.n:'Practice (endless)'}</div><div class="q">${esc(q.q)}</div>${q.o.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})">${esc(o)}</button>`).join('')}<div id="fb"></div></div>`;
+if(t){clearInterval(S.tm);let up=()=>{let s=Math.floor((Date.now()-Q.t0)/1000),e=document.getElementById('tm');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};up();S.tm=setInterval(up,1000)}}
+function pick(i){let Q=S.Q,q=Q.qs[Q.i];if(Q.shown)return;Q.shown=true;let c=q.o[i]===q.a;q.pick=q.o[i];q.c=c;if(c)Q.ok++;
+q.o.forEach((o,j)=>{let b=document.getElementById('o'+j);b.disabled=true;if(o===q.a)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+let last=Q.mode==='test'&&Q.i===Q.n-1,fb=document.getElementById('fb');
+if(Q.mode==='practice'){let e=ent(Q.k);e.sol++;if(c)e.cor++;D[Q.k]=e;sv();fb.innerHTML=`<div class="sol"><b>${c?'✅ Correct!':'❌ Answer: '+esc(q.a)}</b><br>${esc(q.s)}</div><button class="p" style="margin-top:10px" onclick="nxt()">Next question →</button>`}
+else fb.innerHTML=`<div class="sol"><b>${c?'✅ Correct':'❌ Wrong'}</b></div><button class="p" style="margin-top:10px" onclick="nxt()">${last?'Finish test':'Next →'}</button>`}
+function nxt(){let Q=S.Q;Q.shown=false;if(Q.mode==='practice'){Q.i++;Q.qs.push(mk(P(Q.gens)));quiz();return}
+if(Q.i<Q.n-1){Q.i++;quiz();return}
+let pc=Math.round(Q.ok/Q.n*100),e=ent(Q.k);e.att++;e.best=Math.max(e.best,pc);D[Q.k]=e;sv();Q.pc=pc;Q.secs=Math.floor((Date.now()-Q.t0)/1000);go('res')}
+function res(){let Q=S.Q,m=Q.pc>=80?'Excellent! 🎉':Q.pc>=50?'Good effort. Keep practising.':'Review the Learn page and try again.';
+app.innerHTML=hdr()+`<div class="card" style="text-align:center"><div class="sc">${Q.pc}%</div><h2>${Q.ok} / ${Q.n} correct · ${Math.floor(Q.secs/60)}m ${Q.secs%60}s</h2><p class="mu">${m} Best: ${ent(Q.k).best}%</p><div class="row" style="justify-content:center"><button class="p" onclick="start('test',S.Q.ti)">Retake</button><button onclick="go('level')">Back to level</button></div></div><h2>Review</h2>`+Q.qs.map((q,i)=>`<div class="card"><div class="mu">Q${i+1} ${q.c?'✅':'❌'}</div><div>${esc(q.q)}</div><div class="mu">Your answer: ${esc(q.pick)} · Correct: <b>${esc(q.a)}</b></div><div class="sol">${esc(q.s)}</div></div>`).join('')}
+if(S.user)ld();render();
+</script></body></html>
